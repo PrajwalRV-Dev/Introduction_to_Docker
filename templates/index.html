@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spam Detection ML App</title>
+    <style>
+        :root{
+            --bg:#f7fafc;
+            --card:#ffffff;
+            --muted:#6b7280;
+            --accent:#2563eb;
+        }
+        html,body{height:100%;margin:0;padding:0;font-family:Segoe UI, Roboto, Arial, sans-serif;background:var(--bg);color:#111827}
+        body{display:flex;align-items:flex-start;justify-content:center;padding:36px}
+        .container{width:100%;max-width:720px;background:var(--card);box-shadow:0 6px 18px rgba(15,23,42,0.06);border-radius:10px;padding:28px}
+        h1.srn{margin:0 0 8px;text-align:center;font-size:1.25rem;color:var(--accent);letter-spacing:0.6px}
+        h2{margin-top:6px;margin-bottom:18px;font-size:1.1rem;color:#0f172a}
+        form{display:flex;flex-direction:column;gap:10px;align-items:center}
+        input[type="text"]{padding:10px 12px;border:1px solid #e5e7eb;border-radius:6px;width:100%;box-sizing:border-box}
+        button{background:var(--accent);color:#fff;border:none;padding:10px 16px;border-radius:6px;cursor:pointer}
+        button:hover{filter:brightness(0.95)}
+        h3{color:var(--muted);text-align:center;margin-top:16px}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="srn">PES2UG23CS423</h1>
+    <h2>Spam Detection using ML (Dockerized)</h2>
+        <form method="POST">
+            <input type="text" name="message" placeholder="Enter message" size="45" required>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if result %}
+            <h3>Prediction: {{ result }}</h3>
+        {% endif %}
+    </div>
+</body>
+</html>
+
